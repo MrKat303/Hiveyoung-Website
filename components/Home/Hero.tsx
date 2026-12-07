@@ -1,27 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { motion } from "framer-motion";
 import TextType from './TextType';
 import "./Hero.css";
 
 export default function Hero() {
-    const { scrollY } = useScroll();
-    const [shouldRestart, setShouldRestart] = useState(true);
-
-    const textOpacity = useTransform(scrollY, [0, 150], [1, 0]);
-    const textY = useTransform(scrollY, [0, 150], [0, -40]);
-
-    useMotionValueEvent(scrollY, "change", (latest) => {
-        if (latest === 0) {
-            setShouldRestart(true);
-        } else if (latest > 50) {
-            setShouldRestart(false);
-        }
-    });
-
     return (
         <section className="hero" onContextMenu={(e) => e.preventDefault()}>
             <div className="hero__section">
@@ -31,16 +16,14 @@ export default function Hero() {
                         <motion.h1
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, ease: [0.5, 0, 0, 1], delay: 0.1 }}
-                            style={{ opacity: textOpacity, y: textY }}
+                            transition={{ duration: 0.75, ease: [0.5, 0, 0, 1], delay: 0.05 }}
                             className="hero__title"
                         >
                             <span className="sr-only">Únete a la comunidad que crea el cambio.</span>
                             <span aria-hidden="true">
                                 <TextType
-                                    key={shouldRestart ? 'active' : 'inactive'}
                                     text="Únete a la<br/><span class='hero__accent'>comunidad</span> que<br/>crea el cambio."
-                                    typingSpeed={70}
+                                    typingSpeed={55}
                                     showCursor={true}
                                     cursorCharacter="|"
                                 />
@@ -50,8 +33,7 @@ export default function Hero() {
                         <motion.p
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, ease: [0.5, 0, 0, 1], delay: 0.5 }}
-                            style={{ opacity: textOpacity, y: textY }}
+                            transition={{ duration: 0.75, ease: [0.5, 0, 0, 1], delay: 0.3 }}
                             className="hero__subtitle"
                         >
                             Potencia tus habilidades, conecta, colabora con más jóvenes y lidera el
@@ -61,8 +43,7 @@ export default function Hero() {
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, ease: [0.5, 0, 0, 1], delay: 0.9 }}
-                            style={{ opacity: textOpacity, y: textY }}
+                            transition={{ duration: 0.75, ease: [0.5, 0, 0, 1], delay: 0.55 }}
                             className="hero__cta"
                         >
                             <Link
@@ -89,8 +70,7 @@ export default function Hero() {
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: [0.5, 0, 0, 1], delay: 0.5 }}
-                        style={{ opacity: textOpacity, y: textY }}
+                        transition={{ duration: 0.75, ease: [0.5, 0, 0, 1], delay: 0.3 }}
                         className="hero__right"
                     >
                         <Image
