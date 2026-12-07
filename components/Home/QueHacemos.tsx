@@ -10,11 +10,9 @@ import './QueHacemos.css';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const QueHacemos = () => {
-    const containerRef = useRef<HTMLDivElement>(null);
+    const containerRef = useRef<HTMLElement>(null);
 
-    useGSAP((context, contextSafe) => {
-        if (!contextSafe) return;
-
+    useGSAP(() => {
         // Header parallax/fade
         gsap.fromTo('.que-hacemos-header', 
             { opacity: 0, y: 40 },
@@ -24,7 +22,7 @@ const QueHacemos = () => {
             }
         );
 
-        // Interactive grid staggered entrance
+        // Staggered entrance for the activities
         gsap.fromTo('.que-hacemos-item', 
             { opacity: 0, y: 80, rotationX: 10, scale: 0.95 },
             { 
@@ -33,24 +31,6 @@ const QueHacemos = () => {
                 scrollTrigger: { trigger: '.que-hacemos-grid', start: 'top 80%' }
             }
         );
-
-        // Hover effect for items using contextSafe
-        const items = gsap.utils.toArray('.que-hacemos-item');
-        items.forEach((item: any) => {
-            const image = item.querySelector('.qh-illustration');
-            const line = item.querySelector('.qh-item-line');
-            
-            item.addEventListener('mouseenter', contextSafe(() => {
-                gsap.to(image, { scale: 1.08, y: -10, duration: 0.4, ease: 'power2.out' });
-                gsap.to(line, { width: '100%', backgroundColor: '#5cd494', duration: 0.4, ease: 'power2.out' });
-            }));
-            
-            item.addEventListener('mouseleave', contextSafe(() => {
-                gsap.to(image, { scale: 1, y: 0, duration: 0.4, ease: 'power2.out' });
-                gsap.to(line, { width: '40px', backgroundColor: '#3A1B4E', duration: 0.4, ease: 'power2.out' });
-            }));
-        });
-
     }, { scope: containerRef });
 
     const activities = [
@@ -88,7 +68,6 @@ const QueHacemos = () => {
                             className="que-hacemos-item" 
                         >
                             <div className="qh-image-wrapper">
-                                <div className="qh-image-bg"></div>
                                 <Image 
                                     src={activity.image} 
                                     alt="" 
@@ -101,7 +80,6 @@ const QueHacemos = () => {
                             </div>
                             <div className="qh-text-content" data-nosnippet>
                                 <h3>{activity.title}</h3>
-                                <div className="qh-item-line"></div>
                                 <p>{activity.description}</p>
                             </div>
                         </div>
